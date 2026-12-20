@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: skill-gap-roadmap
+  datasource:
+    url: jdbc:h2:file:./data/roadmap;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+  ai:
+    openai:
+      # Placeholder so the app starts without a key; only used when app.ai.enabled=true.
+      api-key: ${OPENAI_API_KEY:not-set}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.4
+
+app:
+  ai:
+    # false = rule-based planner (no API key needed). true = LLM-generated roadmap with automatic fallback.
+    enabled: ${AI_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
